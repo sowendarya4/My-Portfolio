@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sowendarya P K — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fefce8;
+      --surface: #fefce8;
+      --card: #ffffff;
+      --border: #e9e4c0;
+      --accent: #4f46e5;
+      --accent2: #7c3aed;
+      --accent-light: #ede9fe;
+      --text: #1e1b4b;
+      --muted: #6b6897;
+      --tag-bg: #ede9fe;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(254,252,232,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 8rem 2.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 55% 50% at 65% 40%, rgba(79,70,229,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 25% 70%, rgba(124,58,237,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 860px; width: 100%; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(79,70,229,0.3);
+      background: var(--accent-light);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.6rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(79,70,229,0.25); }
+    .btn-outline {
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      background: var(--card);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* SECTIONS */
+    section { padding: 6rem 2.5rem; }
+    .container { max-width: 960px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 3rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    /* SKILLS */
+    #skills { background: var(--surface); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.25rem;
+    }
+    .skill-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(79,70,229,0.1);
+    }
+    .skill-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+    .skill-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text); }
+    .skill-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover {
+      border-color: var(--accent2);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(124,58,237,0.1);
+    }
+    .project-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--border);
+      margin-bottom: 0.5rem;
+    }
+    .project-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text); }
+    .project-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--accent);
+      border: 1px solid rgba(79,70,229,0.2);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* EXPERIENCE */
+    #experience { background: var(--surface); }
+    .timeline { display: flex; flex-direction: column; gap: 1.25rem; }
+    .timeline-item {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.4rem 1.6rem;
+      transition: border-left-color 0.2s, box-shadow 0.2s;
+    }
+    .timeline-item:hover {
+      border-left-color: var(--accent2);
+      box-shadow: 0 4px 16px rgba(79,70,229,0.08);
+    }
+    .timeline-role { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+    .timeline-company { font-size: 0.85rem; color: var(--accent); margin-top: 0.2rem; font-weight: 600; }
+    .timeline-desc { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+
+    /* EDUCATION */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .edu-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .edu-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 6px 20px rgba(79,70,229,0.08);
+    }
+    .edu-degree { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3rem; color: var(--text); }
+    .edu-school { font-size: 0.85rem; color: var(--accent); margin-bottom: 0.3rem; font-weight: 600; }
+    .edu-year { font-size: 0.8rem; color: var(--muted); }
+    .edu-score {
+      margin-top: 0.75rem;
+      font-size: 1.6rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .edu-score span { font-size: 0.8rem; color: var(--muted); font-family: 'Space Grotesk', sans-serif; font-weight: 400; }
+
+    /* COURSES */
+    #courses { background: var(--bg); }
+    .courses-list { display: flex; flex-direction: column; gap: 1rem; }
+    .course-item {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+    .course-item:hover { border-color: var(--accent); }
+    .course-dot {
+      width: 10px; height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .course-item p { font-size: 0.9rem; color: var(--muted); }
+
+    /* CONTACT */
+    #contact { background: var(--surface); text-align: center; }
+    .contact-box {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem 2rem;
+      max-width: 560px;
+      margin: 0 auto;
+      box-shadow: 0 8px 32px rgba(79,70,229,0.06);
+    }
+    .contact-box p { color: var(--muted); margin-bottom: 2rem; font-size: 1rem; }
+    .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    /* FADE IN */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { gap: 1rem; }
+      section { padding: 4rem 1.2rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SPK</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Open to Work · Entry-Level</div>
+    <h1>Hi, I'm <span>Sowendarya P K</span></h1>
+    <p class="hero-desc">
+      Computer Science graduate skilled in React, Java, SQL, and UI/UX — building clean, responsive web applications and solving real problems with code.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View My Work ↓</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label fade-in">What I Know</div>
+    <h2 class="section-title fade-in">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🗃️</div>
+        <h3>SQL</h3>
+        <p>SELECT, JOINs, subqueries, GROUP BY, aggregates, constraints, normalization, indexes, views, DDL/DML/TCL.</p>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">☕</div>
+        <h3>Core Java</h3>
+        <p>OOP (inheritance, encapsulation, polymorphism, abstraction), arrays, strings, exception handling, collections.</p>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🌐</div>
+        <h3>Web Technologies</h3>
+        <p>HTML5, CSS3, JavaScript — responsive UI, DOM manipulation, front-end optimization.</p>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🎨</div>
+        <h3>Tailwind CSS</h3>
+        <p>Utility-first styling, responsive layouts, reusable components, modern UI design.</p>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">⚛️</div>
+        <h3>React JS</h3>
+        <p>React 18, functional components, Hooks (useState, useEffect, useContext), SPAs, reusable UI components.</p>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🖱️</div>
+        <h3>Mendix (Low-Code)</h3>
+        <p>Drag-and-drop web app development, student data management system, workflow automation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label fade-in">What I've Built</div>
+    <h2 class="section-title fade-in">Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card fade-in">
+        <div class="project-num">01</div>
+        <h3>Customer Segmentation Using Data Science</h3>
+        <p>Categorized customers into distinct groups based on behaviour, demographics, and attributes to optimize marketing strategies and enhance customer experiences.</p>
+        <div class="tags">
+          <span class="tag">Data Science</span>
+          <span class="tag">Python</span>
+          <span class="tag">Clustering</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-num">02</div>
+        <h3>Student Data Management System</h3>
+        <p>Built on Mendix — admin uploads student data via Excel, assigns mentors and subject teachers, teachers enter marks, principal approves results, and login credentials are emailed to students automatically.</p>
+        <div class="tags">
+          <span class="tag">Mendix</span>
+          <span class="tag">Low-Code</span>
+          <span class="tag">Workflow</span>
+          <span class="tag">Excel Import</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label fade-in">Where I've Worked</div>
+    <h2 class="section-title fade-in">Internships</h2>
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <div class="timeline-role">UI/UX Design Intern</div>
+        <div class="timeline-company">Odugaatech Pvt. Ltd.</div>
+        <div class="timeline-desc">Designed user interfaces and experiences, focusing on usability and visual clarity.</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-role">Full Stack Development Intern</div>
+        <div class="timeline-company">PrimeMover Solutions</div>
+        <div class="timeline-desc">Worked on full-stack web development covering both front-end and back-end technologies.</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-role">Java Programming Intern</div>
+        <div class="timeline-company">Motion Cut</div>
+        <div class="timeline-desc">Strengthened Core Java skills through hands-on programming tasks and real-world problem solving.</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-role">Web Development Intern</div>
+        <div class="timeline-company">Codsoft</div>
+        <div class="timeline-desc">Built responsive web pages using HTML, CSS, and JavaScript with a focus on front-end best practices.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-label fade-in">My Background</div>
+    <h2 class="section-title fade-in">Education</h2>
+    <div class="edu-grid">
+      <div class="edu-card fade-in">
+        <div class="edu-degree">B.E — Computer Science & Engineering</div>
+        <div class="edu-school">Knowledge Institute of Technology</div>
+        <div class="edu-year">2021 – 2025</div>
+        <div class="edu-score">78% <span>aggregate</span></div>
+      </div>
+      <div class="edu-card fade-in">
+        <div class="edu-degree">H.S.C</div>
+        <div class="edu-school">A K V Matric Higher Secondary School</div>
+        <div class="edu-year">2021</div>
+        <div class="edu-score">82.5% <span>aggregate</span></div>
+      </div>
+      <div class="edu-card fade-in">
+        <div class="edu-degree">S.S.L.C</div>
+        <div class="edu-school">A K V Matric Higher Secondary School</div>
+        <div class="edu-year">2019</div>
+        <div class="edu-score">69.2% <span>aggregate</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="container">
+    <div class="section-label fade-in">Certifications</div>
+    <h2 class="section-title fade-in">Courses & Training</h2>
+    <div class="courses-list">
+      <div class="course-item fade-in">
+        <div class="course-dot"></div>
+        <p><strong>NPTEL</strong> — Introduction to Industry 4.0 and Industrial Internet of Things (58%)</p>
+      </div>
+      <div class="course-item fade-in">
+        <div class="course-dot"></div>
+        <p><strong>Capgemini Student Transformation Program</strong> (powered by Capgemini, implemented by ICT Academy) — Trained as a Front-End Developer</p>
+      </div>
+      <div class="course-item fade-in">
+        <div class="course-dot"></div>
+        <p><strong>Mendix Developer Training</strong> — Gained hands-on experience building web applications using the drag-and-drop Mendix platform</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label fade-in">Say Hello</div>
+    <h2 class="section-title fade-in">Get in Touch</h2>
+    <div class="contact-box fade-in">
+      <p>I'm actively looking for entry-level software roles. Feel free to reach out — I'd love to connect!</p>
+      <div class="contact-links">
+        <a href="tel:9043451055" class="btn btn-outline">📞 9043451055</a>
+        <a href="mailto:your@email.com" class="btn btn-primary">✉️ Email Me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built by Sowendarya P K · Salem, Tamil Nadu · 2025</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
